@@ -1,13 +1,13 @@
 :root{--bg:#06100a;--surface:#0d1b12;--line:#1f3a2a;--text:#eef5ea;--muted:#9bb5a3;--moss:#3fae63;--gold:#f0c24b;--blood:#d1493b;--paper:#ead9a8;--ink:#201a10;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;color:var(--text);font-family:"Manrope",system-ui,sans-serif;line-height:1.55;background:radial-gradient(900px 500px at 85% -10%,rgba(63,174,99,.28),transparent),radial-gradient(700px 500px at -10% 45%,rgba(240,194,75,.10),transparent),var(--bg)}
-.hero-bg{position:fixed;inset:0;z-index:-2;background:var(--hero,none) center/cover;opacity:.25;-webkit-mask-image:linear-gradient(#000,transparent 85%);mask-image:linear-gradient(#000,transparent 85%)}
+.hero-bg{position:fixed;inset:0;z-index:-2;background:var(--hero,none) 62% 0/cover no-repeat;opacity:.38;-webkit-mask-image:linear-gradient(#000,transparent 85%);mask-image:linear-gradient(#000,transparent 85%)}
 .slashes{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:.6;pointer-events:none}
 .waves{display:block;width:100%;height:90px;margin-top:2rem}
 .brand{display:flex;align-items:center;gap:.6rem;padding:1.1rem 1.5rem;font-family:"Pirata One",serif;font-size:2rem;color:var(--gold);letter-spacing:.03em}
 .compass{width:1.9rem;height:1.9rem;filter:drop-shadow(0 0 8px rgba(240,194,75,.5))}
 main{max-width:720px;margin:0 auto;padding:.5rem 1.5rem 1rem}
-.kicker{margin:1.4rem 0 0;color:var(--moss);text-transform:uppercase;letter-spacing:.22em;font-size:.8rem;font-weight:700}
+.kicker{margin:0;color:var(--moss);text-transform:uppercase;letter-spacing:.22em;font-size:.8rem;font-weight:700}
 h1{font-family:"Pirata One",serif;font-weight:400;font-size:clamp(2.4rem,8vw,4rem);line-height:1.02;margin:.3rem 0 .9rem}
 h2{font-family:"Pirata One",serif;font-weight:400;font-size:2rem;margin:.5rem 0 1rem;color:var(--gold)}
 .lead{color:var(--muted);font-size:1.08rem;max-width:56ch;margin:0 0 1.6rem}
@@ -42,3 +42,6 @@ button:disabled{opacity:.5;cursor:default}
 .warn{color:var(--muted);font-size:.9rem;border-left:3px solid var(--gold);padding-left:.8rem;margin-top:1.2rem}
 footer{max-width:720px;margin:0 auto;padding:1rem 1.5rem 2rem;color:var(--muted);font-size:.8rem}
 @media (prefers-reduced-motion:no-preference){.compass{animation:spin 14s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}}
+.hero{position:relative;min-height:340px;display:flex;flex-direction:column;justify-content:center;padding:2rem 1.6rem;margin:1rem 0 1.6rem;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 0 60px rgba(63,174,99,.18);background:linear-gradient(90deg,rgba(6,16,10,.94) 28%,rgba(6,16,10,.35) 70%,rgba(6,16,10,.1)),url(images/zoro-hero.jpg) 65% 30%/cover,linear-gradient(135deg,#0f2a18,#06100a)}
+.hero h1{max-width:12ch;margin-bottom:.7rem}.hero .lead{max-width:32ch;margin:0}
+@media (max-width:640px){.hero{min-height:430px;justify-content:flex-end;background:linear-gradient(0deg,rgba(6,16,10,.96) 38%,rgba(6,16,10,.05) 88%),url(images/zoro-hero.jpg) 62% 0/cover,#06100a}.hero h1,.hero .lead{max-width:none}}
