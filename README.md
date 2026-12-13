@@ -15,7 +15,7 @@ Files travel browser to browser over an encrypted WebRTC connection (PeerJS is o
 - Send a note or link along with the files
 - Live progress with a smoothed transfer speed, steady layout on phones
 - Keeps the screen awake during a transfer where the browser allows it
-- Optional background artwork: put your own picture at images/bg.jpg and it is used automatically
+- Artwork: bg.jpg (neon page background) and zoro-hero.jpg (home banner) sit in the repo root. Replace them with your own pictures using the same file names.
 
 ## Speed
 - File data is sent as raw binary chunks (up to 255 KB, sized from what the connection allows) instead of PeerJS's default packing
@@ -41,6 +41,7 @@ node test.js checks the transfer protocol with a 3 MB file, a queued second file
 - app.js: the interface (send view, receive view, QR code, progress, notes)
 - aether-core.js: the transfer protocol (chunking, backpressure, ordered downloads)
 - test.js: protocol tests
+- bg.jpg, zoro-hero.jpg: artwork
 
 ## Credits
-Built with PeerJS and qrcode-generator. One Piece belongs to Eiichiro Oda, Shueisha and Toei Animation; this is an unofficial fan theme and uses no official artwork.
+Built with PeerJS and qrcode-generator. One Piece belongs to Eiichiro Oda, Shueisha and Toei Animation; this is an unofficial fan theme. The artwork is fan art and is not owned by this project.
