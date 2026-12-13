@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aether – send files straight to another device</title>
+<meta name="description" content="Send files of any size from one browser to another. No app, no sign-up, nothing stored on a server.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="brand"><span class="orb" aria-hidden="true"></span>Aether</header>
+<main>
+  <section id="home">
+    <h1>Send files straight to another device.</h1>
+    <p class="lead">No app, no sign-up, no upload to a server. Pick your files, share the link, and they download directly from your browser, at any size.</p>
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose files to send">
+      <input type="file" id="pick" multiple hidden>
+      <strong>Drop files here</strong><span>or click to choose</span>
+    </div>
+    <form id="joinForm" class="join">
+      <label for="code">Got a code?</label>
+      <input id="code" maxlength="6" placeholder="ab12cd" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button>Receive</button>
+    </form>
+  </section>
+
+  <section id="send" hidden>
+    <h2>Share this link</h2>
+    <div class="share">
+      <div class="linkbox"><input id="link" readonly aria-label="Share link"><button id="copy">Copy</button></div>
+      <p class="muted">Or enter code <b id="codeOut"></b> on the Aether home page.</p>
+      <div id="qr" class="qr" aria-label="QR code for the link"></div>
+    </div>
+    <p id="sstatus" class="status">Starting…</p>
+    <ul id="sfiles" class="files"></ul>
+    <button id="more" class="ghost">Add more files</button>
+    <p class="warn">Keep this tab open until the other device finishes downloading. Files go directly from your device, so nothing is stored online.</p>
+  </section>
+
+  <section id="recv" hidden>
+    <h2>Files ready to download</h2>
+    <p id="rstatus" class="status">Connecting…</p>
+    <ul id="rfiles" class="files"></ul>
+  </section>
+</main>
+<footer>Aether sends files browser to browser over an encrypted WebRTC connection. Anyone with the link can download, so share it only with the person you mean.</footer>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="aether-core.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
