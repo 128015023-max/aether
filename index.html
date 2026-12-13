@@ -3,20 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aether – send files straight to another device</title>
+<title>Aether – cut the distance, send files straight to another device</title>
 <meta name="description" content="Send files of any size from one browser to another. No app, no sign-up, nothing stored on a server.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1">
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
-<header class="brand"><span class="orb" aria-hidden="true"></span>Aether</header>
+<div class="hero-bg" aria-hidden="true"></div>
+<svg class="slashes" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+  <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#3fae63" stop-opacity="0"/><stop offset=".55" stop-color="#3fae63"/><stop offset="1" stop-color="#f0c24b" stop-opacity="0"/></linearGradient></defs>
+  <path d="M-5 24 L105 -4" stroke="url(#g)" stroke-width=".35"/><path d="M-5 31 L105 3" stroke="url(#g)" stroke-width=".18"/><path d="M-5 38 L105 10" stroke="url(#g)" stroke-width=".35"/>
+</svg>
+<header class="brand">
+  <svg class="compass" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#f0c24b" stroke-width="2"/><path d="M16 5l4 11h-8z" fill="#eef5ea"/><path d="M16 27l4-11h-8z" fill="#d1493b"/></svg>
+  Aether
+</header>
 <main>
   <section id="home">
+    <p class="kicker">Three swords. One link.</p>
     <h1>Send files straight to another device.</h1>
-    <p class="lead">No app, no sign-up, no upload to a server. Pick your files, share the link, and they download directly from your browser, at any size.</p>
+    <p class="lead">No app, no sign-up, no upload to a server. Pick your files, share the link, and they land on the other device straight from yours, at any size.</p>
     <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose files to send">
       <input type="file" id="pick" multiple hidden>
+      <span class="jp" lang="ja" aria-hidden="true">三刀流</span>
       <strong>Drop files here</strong><span>or click to choose</span>
     </div>
     <form id="joinForm" class="join">
@@ -33,22 +43,29 @@
       <p class="muted">Or enter code <b id="codeOut"></b> on the Aether home page.</p>
       <div id="qr" class="qr" aria-label="QR code for the link"></div>
     </div>
-    <p id="sstatus" class="status">Starting…</p>
+    <p class="status"><span id="smsg">Starting…</span><b id="sstat"></b></p>
     <ul id="sfiles" class="files"></ul>
     <button id="more" class="ghost">Add more files</button>
-    <p class="warn">Keep this tab open until the other device finishes downloading. Files go directly from your device, so nothing is stored online.</p>
+    <div class="note">
+      <label for="note">Send a note or link along with the files</label>
+      <textarea id="note" rows="2" maxlength="5000" placeholder="Wi-Fi password, a message, a link…"></textarea>
+      <button id="sendNote" class="ghost">Send note</button>
+    </div>
+    <p class="warn">Keep this tab open until the other device finishes. Files go directly from your device, so nothing is stored online.</p>
   </section>
 
   <section id="recv" hidden>
     <h2>Files ready to download</h2>
-    <p id="rstatus" class="status">Connecting…</p>
+    <p class="status"><span id="rmsg">Connecting…</span><b id="rstat"></b></p>
     <ul id="rfiles" class="files"></ul>
+    <div id="rnoteBox" class="note" hidden><label>Note from the sender</label><pre id="rnote"></pre><button id="copyNote" class="ghost">Copy note</button></div>
   </section>
 </main>
-<footer>Aether sends files browser to browser over an encrypted WebRTC connection. Anyone with the link can download, so share it only with the person you mean.</footer>
+<svg class="waves" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C240 30 480 110 720 70S1200 30 1440 70V120H0Z" fill="#0d1b12"/><path d="M0 95C300 60 520 120 800 90S1250 70 1440 95V120H0Z" fill="#102418"/></svg>
+<footer>Aether sends files browser to browser over an encrypted WebRTC connection. Anyone with the link can download, so share it only with the person you mean. Fan-made One Piece theme, not affiliated with Eiichiro Oda, Shueisha or Toei Animation.</footer>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-<script src="aether-core.js?v=1"></script>
-<script src="app.js?v=1"></script>
+<script src="aether-core.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

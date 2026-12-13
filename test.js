@@ -17,9 +17,9 @@ const sha = b => crypto.createHash("sha256").update(Buffer.from(b)).digest("hex"
   const big = crypto.randomBytes(3 * 1024 * 1024 + 123), small = Buffer.from("hello aether");
   const files = [new File([big], "big.bin"), new File([small], "small.txt", { type: "text/plain" })];
   const [s, r] = pair();
-  let list = null; const done = {}; let lastProgress = 0;
-  const recv = new Receiver(r, { onList: l => list = l, onProgress: (id, got) => lastProgress = got, onDone: async (id, blob) => done[id] = Buffer.from(await blob.arrayBuffer()) });
-  serve(s, () => files);
+  let list = null, noteGot = null; const done = {}; let lastProgress = 0;
+  const recv = new Receiver(r, { onList: l => list = l, onNote: n => noteGot = n, onProgress: (id, got) => lastProgress = got, onDone: async (id, blob) => done[id] = Buffer.from(await blob.arrayBuffer()) });
+  const srv = serve(s, () => files, null, () => "remember the milk");
   await new Promise(res => setTimeout(res, 20));
   assert.strictEqual(list.length, 2, "receiver gets the file list");
   assert.deepStrictEqual(list.map(f => f.name), ["big.bin", "small.txt"]);
@@ -29,7 +29,10 @@ const sha = b => crypto.createHash("sha256").update(Buffer.from(b)).digest("hex"
   assert.strictEqual(sha(done[0]), sha(big), "big file arrives intact");
   assert.strictEqual(done[1].toString(), "hello aether", "small file arrives intact");
   assert.strictEqual(lastProgress > 0, true);
-  recv.conn.send({ t: "get", id: 99 }); // unknown id must be ignored, not crash
+  assert.strictEqual(noteGot, "remember the milk", "note sent on connect");
+  srv.note("second note"); await new Promise(res => setTimeout(res, 20));
+  assert.strictEqual(noteGot, "second note", "live note arrives");
+  recv.conn.send(JSON.stringify({ t: "get", id: 99 })); // unknown id must be ignored, not crash
   await new Promise(res => setTimeout(res, 20));
-  console.log("PASS: list, 3 MB checksum, queued second file, unknown id ignored");
+  console.log("PASS: list, 3 MB checksum, queued second file, notes, unknown id ignored");
 })().catch(e => { console.error("FAIL", e); process.exit(1); });
