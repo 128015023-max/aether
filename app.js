@@ -5,6 +5,19 @@ const ALPHA = "abcdefghjkmnpqrstuvwxyz23456789";
 const newCode = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), b => ALPHA[b % ALPHA.length]).join("");
 const esc = s => { const e = document.createElement("div"); e.textContent = s; return e.innerHTML; };
 
+// STUN finds a direct path; TURN relays the data when a direct path is blocked (some Wi-Fi networks).
+const PEER_OPTS = {
+  config: {
+    iceServers: [
+      { urls: "stun:stun.relay.metered.ca:80" },
+      { urls: "turn:global.relay.metered.ca:80", username: "d21e4eedde716c0f27f4cb39", credential: "Nf9onDK43KWVZgrJ" },
+      { urls: "turn:global.relay.metered.ca:80?transport=tcp", username: "d21e4eedde716c0f27f4cb39", credential: "Nf9onDK43KWVZgrJ" },
+      { urls: "turn:global.relay.metered.ca:443", username: "d21e4eedde716c0f27f4cb39", credential: "Nf9onDK43KWVZgrJ" },
+      { urls: "turns:global.relay.metered.ca:443?transport=tcp", username: "d21e4eedde716c0f27f4cb39", credential: "Nf9onDK43KWVZgrJ" }
+    ]
+  }
+};
+
 // Optional artwork: drop your own picture at images/bg.jpg and it becomes the page background.
 { const t = new Image(); t.onload = () => document.documentElement.style.setProperty("--hero", "url(images/bg.jpg)"); t.src = "images/bg.jpg"; }
 
@@ -28,7 +41,7 @@ async function startSend(picked) {
   show("send"); renderSend();
   if (peer) { servers.forEach(s => s.list()); return; }
   const code = newCode();
-  peer = new Peer("aether-" + code);
+  peer = new Peer("aether-" + code, PEER_OPTS);
   peer.on("open", () => {
     const url = location.origin + location.pathname + "#" + code;
     $("link").value = url; $("codeOut").textContent = code; sendStatus();
@@ -70,10 +83,10 @@ async function download(id) {
 function startRecv(code) {
   code = code.trim().toLowerCase();
   show("recv"); setStatus("r", "Connecting to the sender…"); hold();
-  rpeer = new Peer();
+  rpeer = new Peer(undefined, PEER_OPTS);
   rpeer.on("open", () => {
     const conn = rpeer.connect("aether-" + code, { reliable: true, serialization: "raw" });
-    const timer = setTimeout(() => setStatus("r", "Could not connect. Check the link, keep the sender's tab open, and try the same Wi-Fi if it keeps failing."), 15000);
+    const timer = setTimeout(() => setStatus("r", "Could not connect. Check the link and keep the sender's tab open. If it keeps failing, ask the sender to reload and send a fresh link."), 15000);
     conn.on("open", () => { clearTimeout(timer); setStatus("r", "Connected. Choose a file to download."); });
     conn.on("close", () => setStatus("r", "The sender closed the connection."));
     receiver = new AetherCore.Receiver(conn, {
